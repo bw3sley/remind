@@ -5,6 +5,7 @@ import { NunitoSans_400Regular } from "@expo-google-fonts/nunito-sans/400Regular
 import { NunitoSans_600SemiBold } from "@expo-google-fonts/nunito-sans/600SemiBold";
 import { NunitoSans_800ExtraBold } from "@expo-google-fonts/nunito-sans/800ExtraBold";
 import { StatusBar } from "expo-status-bar";
+import { PrescriptionProvider } from "@/hooks/use-prescriptions";
 export default function Layout() {
   const [loaded, error] = useFonts({
     NunitoSans_400Regular,
@@ -14,9 +15,9 @@ export default function Layout() {
   if (error) throw error;
   if (!loaded) return null;
   return (
-      <>
+    <PrescriptionProvider>
       <StatusBar style="dark" />
       <Stack screenOptions={{headerShown:false}} />
-      </>
+    </PrescriptionProvider>
   );
 }

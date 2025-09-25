@@ -1,0 +1,32 @@
+import { FlatList, View, Text } from "react-native";
+import { Header } from "@/components/header";
+import { PrescriptionCard } from "@/components/prescription-card";
+import { usePrescriptions } from "@/hooks/use-prescriptions";
+export default function Prescriptions() {
+  const { items, ready, save } = usePrescriptions();
+  return (
+    <View className="bg-sky flex-1">
+      <Header list />
+      <FlatList
+        className="bg-white rounded-t-3xl"
+        contentContainerStyle={{
+          paddingHorizontal: 32,
+          paddingVertical: 40,
+          gap: 12,
+        }}
+        data={items}
+        ListEmptyComponent={
+          <Text className="text-body font-regular">
+            {ready ? "Nenhuma receita cadastrada." : "Carregando…"}
+          </Text>
+        }
+        renderItem={({ item }) => (
+          <PrescriptionCard
+            item={item}
+            onDelete={() => save(items.filter((row) => row.id !== item.id))}
+          />
+        )}
+      />
+    </View>
+  );
+}
