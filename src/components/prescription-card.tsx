@@ -1,3 +1,4 @@
+import Animated, { FadeInDown } from "react-native-reanimated";
 import { View, Text, Alert } from "react-native";
 import { Clock, Repeat, Trash2, type LucideIcon } from "lucide-react-native";
 import type { Prescription } from "@/hooks/use-prescriptions";
@@ -18,7 +19,8 @@ export function PrescriptionCard({
   onDelete: () => void;
 }) {
   return (
-    <View
+    <Animated.View
+      entering={FadeInDown.duration(220)}
       className="bg-panel rounded-xl border border-sky p-4 gap-2"
     >
       <View className="flex-row justify-between">
@@ -43,6 +45,6 @@ export function PrescriptionCard({
         <Tag icon={Clock} text={item.time} />
         <Tag icon={Repeat} text={item.interval} />
       </View>
-    </View>
+    </Animated.View>
   );
 }
