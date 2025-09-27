@@ -1,43 +1,54 @@
 # Remind
 
-O projeto é um aplicativo de lembrete com lista de receitas para medicamentos.
+<p align="center">
+  <img src="./src/assets/screens/splash-screen.png" width="19%" alt="Abertura do Remind" />
+  <img src="./src/assets/screens/login-screen.png" width="19%" alt="Login com e-mail e senha" />
+  <img src="./src/assets/screens/home-screen.png" width="19%" alt="Início com atalhos para consultar e cadastrar receitas" />
+  <img src="./src/assets/screens/reminder-screen.png" width="19%" alt="Minhas receitas com horários e intervalos" />
+  <img src="./src/assets/screens/form-screen.png" width="19%" alt="Cadastro de uma nova receita" />
+</p>
 
-Esse é um dos projetos da formação Swift, um dos conteúdos disponíveis para alunos da Rocketseat.
-
-Esta versão recria a interface em React Native com Expo e TypeScript para Android e iOS.
+<p align="center"><em>Telas do layout original da Rocketseat</em></p>
 
 Você pode visualizar o layout do projeto [clicando aqui](https://www.figma.com/design/8WMM9fNKfs9QYsaiGULmd3/Lembrete-de-Rem%C3%A9dio--Community-?node-id=3-377). Note que uma conta no [Figma](https://figma.com) é necessária para acessá-lo.
 
-## Como experimentar
+## 💻 Sobre o projeto
 
-Com Node.js 22 LTS e npm, execute na raiz do projeto
+O Remind é um aplicativo para organizar os horários dos medicamentos. Você cadastra o nome do remédio, escolhe o horário e define de quanto em quanto tempo ele se repete. Em **Minhas receitas**, dá para consultar essas informações sem precisar abrir cada cadastro.
 
-```sh
+O projeto original faz parte da formação Swift da Rocketseat. Resolvi recriar as cinco telas em React Native com Expo para praticar a construção de interfaces para Android e iOS a partir de um mesmo layout.
+
+Usei o design do Figma para decidir quais componentes poderiam ser reaproveitados. O botão **Adicionar** do formulário e o botão circular **+** da lista, por exemplo, são duas variações do mesmo componente. Na lista, ele exibe só o ícone. No formulário, combina o ícone com o texto.
+
+Esta versão é uma demonstração da interface. O login é simulado, as receitas ficam salvas no dispositivo e o app não envia notificações.
+
+## :octocat: Como rodar o projeto
+
+Com o Node.js 22 e o npm instalados, clone o repositório e inicie o Expo.
+
+```bash
+git clone https://github.com/bw3sley/remind.git
+cd remind
 npm ci
 npm start
 ```
 
-Abra o projeto em um cliente compatível com o Expo SDK 54. Com um emulador Android configurado, pressione **a**. Para o simulador iOS no macOS, pressione **i**.
+Abra o projeto em um dispositivo com um cliente compatível com o Expo SDK 54. Se já tiver um emulador Android configurado, pressione **a** no terminal. No macOS, pressione **i** para abrir o simulador do iOS.
 
-1. Entre com um e-mail fictício válido e uma senha de pelo menos seis caracteres. O app valida os campos e descarta as credenciais.
-2. Abra **Minhas receitas** para ver os três exemplos ou toque em **Nova receita**.
-3. Escolha o horário e a recorrência. **Tomar agora** usa o horário local do cadastro.
-4. Confirme a exclusão pelo ícone de lixeira. A lista fica salva no dispositivo, inclusive quando vazia.
+Para explorar as telas, use um e-mail fictício válido e uma senha de pelo menos seis caracteres. A lista começa com três receitas de exemplo. Experimente adicionar uma quarta e reabrir o app para ver como ela fica salva.
 
-Use apenas dados fictícios. Esta demonstração não envia notificações nem registra doses. Todos os logins compartilham a mesma lista local. A foto da página inicial vem do perfil [bw3sley](https://github.com/bw3sley), com uma cópia local para uso offline.
+## 🚀 Feito com
 
-## Implementação
+- React Native, Expo e TypeScript
+- Expo Router
+- NativeWind, Tailwind Variants e Tailwind Merge
+- React Hook Form e Zod
+- AsyncStorage
+- React Native Reanimated
+- Lucide e Nunito Sans
 
-- Expo Router para navegação e Reanimated para transições.
-- NativeWind, Tailwind Variants e Tailwind Merge para os componentes compostos.
-- Nunito Sans e Lucide para tipografia e ícones.
-- React Hook Form e Zod para validação.
-- AsyncStorage para persistência local.
+## 📩 Contato
 
-## Verificações
+Se você testou o Remind, vou gostar de saber o que achou da navegação e da organização dos componentes. Sugestões de melhoria são bem-vindas!
 
-```sh
-npm run typecheck
-npm run lint
-npx expo export --platform all
-```
+Você pode me escrever em [bw3sley@gmail.com](mailto:bw3sley@gmail.com) ou se conectar comigo no [LinkedIn](https://www.linkedin.com/in/bw3sley).
