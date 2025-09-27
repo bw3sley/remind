@@ -4,17 +4,9 @@ O projeto é um aplicativo de lembrete com lista de receitas para medicamentos.
 
 Esse é um dos projetos da formação Swift, um dos conteúdos disponíveis para alunos da Rocketseat.
 
-Esta versão recria a interface em React Native com Expo e TypeScript para Android e iOS. O [design original da Rocketseat](https://www.figma.com/design/8WMM9fNKfs9QYsaiGULmd3/Lembrete-de-Rem%C3%A9dio--Community-?node-id=3-377) serviu de referência para as telas e os vetores.
+Esta versão recria a interface em React Native com Expo e TypeScript para Android e iOS.
 
-## Telas de referência do Figma
-
-<p>
-  <img src="./docs/screens/splash-screen.png" width="18%" alt="Abertura">
-  <img src="./docs/screens/login-screen.png" width="18%" alt="Login">
-  <img src="./docs/screens/home-screen.png" width="18%" alt="Início">
-  <img src="./docs/screens/reminder-screen.png" width="18%" alt="Minhas receitas">
-  <img src="./docs/screens/form-screen.png" width="18%" alt="Nova receita">
-</p>
+Você pode visualizar o layout do projeto [clicando aqui](https://www.figma.com/design/8WMM9fNKfs9QYsaiGULmd3/Lembrete-de-Rem%C3%A9dio--Community-?node-id=3-377). Note que uma conta no [Figma](https://figma.com) é necessária para acessá-lo.
 
 ## Como experimentar
 

@@ -1,6 +1,6 @@
 # Remind design system
 
-Use [the original frames](docs/screens) for proportions at 390 × 844. The operating system supplies the status bar and home indicator.
+Use [the original frames](https://www.figma.com/design/8WMM9fNKfs9QYsaiGULmd3/Lembrete-de-Rem%C3%A9dio--Community-?node-id=3-377) for proportions at 390 × 844. The operating system supplies the status bar and home indicator.
 
 ## Color and type
 
