@@ -6,6 +6,7 @@ import { NunitoSans_600SemiBold } from "@expo-google-fonts/nunito-sans/600SemiBo
 import { NunitoSans_800ExtraBold } from "@expo-google-fonts/nunito-sans/800ExtraBold";
 import { StatusBar } from "expo-status-bar";
 import { useReducedMotion } from "react-native-reanimated";
+import { LaunchScreen } from "@/components/launch-screen";
 import { PrescriptionProvider } from "@/hooks/use-prescriptions";
 export default function Layout() {
   const reduced = useReducedMotion();
@@ -15,20 +16,17 @@ export default function Layout() {
     NunitoSans_800ExtraBold,
   });
   if (error) throw error;
-  if (!loaded) return null;
+  if (!loaded) return <LaunchScreen />;
   return (
     <PrescriptionProvider>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
           headerShown: false,
-          animation: reduced ? "none" : "slide_from_right",
+          animation: reduced ? "fade" : "default",
         }}
       >
-        <Stack.Screen
-          name="login"
-          options={{ animation: reduced ? "none" : "fade" }}
-        />
+        <Stack.Screen name="login" options={{ animation: "fade" }} />
       </Stack>
     </PrescriptionProvider>
   );
