@@ -16,4 +16,4 @@ Keep 32-point side insets and account for safe areas. Use flexible space before 
 
 Use rounded top sheets, 12-point card corners, 8-point fields and pill buttons. Keep Lucide strokes at 1.5. Use the original SVGs for the wordmark and home illustrations.
 
-Respect reduced motion when changing stack transitions. Keep card entrances short and independent of navigation or persistence.
+Use native stack transitions and fade between screens with reduced motion. Keep virtualized cards still when cells mount during scrolling.
