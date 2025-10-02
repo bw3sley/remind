@@ -34,7 +34,9 @@ export default function Create() {
   const { bottom } = useSafeAreaInsets();
   const [now, setNow] = useState(false);
   const [date, setDate] = useState(new Date());
-  const [picker, setPicker] = useState<"time" | "interval" | null>(null);
+  const [draftTime, setDraftTime] = useState(date);
+  const [picker, setPicker] = useState<"time" | "interval">("interval");
+  const [pickerVisible, setPickerVisible] = useState(false);
   const {
     control,
     handleSubmit,
@@ -45,10 +47,14 @@ export default function Create() {
     resolver: zodResolver(schema),
     defaultValues: { name: "", time: "", interval: "" },
   });
-  function chooseTime(value: Date) {
+  function closePicker() {
+    setPickerVisible(false);
+  }
+  function chooseTime(value: Date, useCurrentTime = false) {
+    setNow(useCurrentTime);
     setDate(value);
     setValue("time", format(value), { shouldValidate: true });
-    setPicker(null);
+    closePicker();
   }
   const submit = handleSubmit(async (data) => {
     if (
@@ -66,15 +72,15 @@ export default function Create() {
   const android = Platform.OS === "android";
   const clock = (
     <DateTimePicker
-      value={date}
+      value={draftTime}
       mode="time"
       is24Hour
       display={android ? "default" : "spinner"}
       themeVariant="light"
       onChange={(event, value) => {
-        if (event.type === "dismissed") setPicker(null);
-        else if (value && android) chooseTime(value);
-        else if (value) setDate(value);
+        if (event.type !== "set" || !value) closePicker();
+        else if (android) chooseTime(value);
+        else setDraftTime(value);
       }}
     />
   );
@@ -119,10 +125,11 @@ export default function Create() {
               <Input.Control>
                 <Pressable
                   accessibilityRole="button"
-                  className="flex-1 px-4 min-h-14 justify-center"
+                  className="flex-1 px-4 min-h-14 justify-center active:opacity-70"
                   onPress={() => {
-                    if (key === "time") setNow(false);
+                    if (key === "time") setDraftTime(date);
                     setPicker(key);
+                    setPickerVisible(true);
                   }}
                 >
                   <Text className="font-regular text-base text-body">
@@ -138,8 +145,8 @@ export default function Create() {
               label="Tomar agora"
               checked={now}
               onChange={(value) => {
-                setNow(value);
-                if (value) chooseTime(new Date());
+                if (value) chooseTime(new Date(), true);
+                else setNow(false);
               }}
             />
           </View>
@@ -150,18 +157,18 @@ export default function Create() {
           </Button.Root>
         </View>
       </ScrollView>
-      {picker === "time" && android && clock}
+      {pickerVisible && picker === "time" && android && clock}
       <Modal
-        visible={picker === "interval" || (!android && picker === "time")}
+        visible={pickerVisible && (picker === "interval" || !android)}
         transparent
         animationType="fade"
-        onRequestClose={() => setPicker(null)}
+        onRequestClose={closePicker}
       >
         <View className="flex-1 justify-end bg-black/30">
           <Pressable
             accessibilityLabel="Fechar"
             className="flex-1"
-            onPress={() => setPicker(null)}
+            onPress={closePicker}
           />
           <View
             className="bg-surface rounded-t-3xl p-8"
@@ -172,10 +179,10 @@ export default function Create() {
                   <Pressable
                     accessibilityRole="button"
                     key={option}
-                    className="py-4"
+                    className="py-4 active:opacity-70"
                     onPress={() => {
                       setValue("interval", option, { shouldValidate: true });
-                      setPicker(null);
+                      closePicker();
                     }}
                   >
                     <Text className="font-label text-body text-base">
@@ -186,7 +193,7 @@ export default function Create() {
               : !android && (
                   <>
                     {clock}
-                    <Button.Root onPress={() => chooseTime(date)}>
+                    <Button.Root onPress={() => chooseTime(draftTime)}>
                       <Button.Text>Confirmar horário</Button.Text>
                     </Button.Root>
                   </>
