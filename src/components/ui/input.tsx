@@ -94,7 +94,7 @@ function ToggleVisibility() {
       accessibilityRole="button"
       accessibilityLabel={hidden ? "Mostrar senha" : "Ocultar senha"}
       onPress={toggle}
-      className="size-12 items-center justify-center"
+      className="size-12 items-center justify-center active:opacity-50"
     >
       <Glyph size={24} strokeWidth={1.5} color="#334FDC" />
     </Pressable>
