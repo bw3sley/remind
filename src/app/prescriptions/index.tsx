@@ -1,4 +1,5 @@
 import { FlatList, View, Text } from "react-native";
+import { PrescriptionPreview } from "@/components/prescription-preview";
 import { Header } from "@/components/header";
 import { PrescriptionCard } from "@/components/prescription-card";
 import { usePrescriptions, type Prescription } from "@/hooks/use-prescriptions";
@@ -13,9 +14,6 @@ export default function Prescriptions() {
     />
   );
   if (!__DEV__) return list;
-  const { PrescriptionPreview } =
-    // eslint-disable-next-line @typescript-eslint/no-require-imports -- keep fixtures out of release bundles
-    require("@/components/prescription-preview") as typeof import("@/components/prescription-preview");
   return (
     <PrescriptionPreview>
       {(rows, remove) =>
