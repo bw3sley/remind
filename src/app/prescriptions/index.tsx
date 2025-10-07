@@ -1,37 +1,9 @@
 import { FlatList, View, Text } from "react-native";
-import { PrescriptionPreview } from "@/components/prescription-preview";
 import { Header } from "@/components/header";
 import { PrescriptionCard } from "@/components/prescription-card";
-import { usePrescriptions, type Prescription } from "@/hooks/use-prescriptions";
-
+import { usePrescriptions } from "@/hooks/use-prescriptions";
 export default function Prescriptions() {
   const { items, ready, save } = usePrescriptions();
-  const list = (
-    <PrescriptionList
-      items={items}
-      ready={ready}
-      onDelete={(id) => save(items.filter((row) => row.id !== id))}
-    />
-  );
-  if (!__DEV__) return list;
-  return (
-    <PrescriptionPreview>
-      {(rows, remove) =>
-        rows ? <PrescriptionList items={rows} ready onDelete={remove} /> : list
-      }
-    </PrescriptionPreview>
-  );
-}
-
-function PrescriptionList({
-  items,
-  ready,
-  onDelete,
-}: {
-  items: Prescription[];
-  ready: boolean;
-  onDelete: (id: string) => void;
-}) {
   return (
     <View className="bg-sky flex-1">
       <Header list />
@@ -49,7 +21,10 @@ function PrescriptionList({
           </Text>
         }
         renderItem={({ item }) => (
-          <PrescriptionCard item={item} onDelete={() => onDelete(item.id)} />
+          <PrescriptionCard
+            item={item}
+            onDelete={() => save(items.filter((row) => row.id !== item.id))}
+          />
         )}
       />
     </View>
