@@ -28,10 +28,14 @@ export function PrescriptionCard({
           className="-my-2 -mr-3"
           accessibilityLabel={"Excluir " + item.name}
           onPress={() =>
-            Alert.alert("Excluir receita?", item.name, [
-              { text: "Cancelar", style: "cancel" },
-              { text: "Excluir", style: "destructive", onPress: onDelete },
-            ])
+            Alert.alert(
+              "Excluir receita?",
+              `${item.name} · ${item.time} · ${item.interval}`,
+              [
+                { text: "Cancelar", style: "cancel" },
+                { text: "Excluir", style: "destructive", onPress: onDelete },
+              ],
+            )
           }
         >
           <Button.Icon icon={Trash2} size={16} color="#C02636" />
